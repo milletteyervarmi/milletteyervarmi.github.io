@@ -1,0 +1,16 @@
+{
+  "name": "Millet Kütüphanesi'nde yer var mı?",
+  "short_name": "Yer var mı?",
+  "lang": "tr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0d3b34",
+  "theme_color": "#0d3b34",
+  "icons": [
+    { "src": "/icon-192.png?2", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png?2", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icon-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
