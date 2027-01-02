@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'self' https://millet.gurcan.keenetic.name; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Millet Kütüphanesi'nde yer var mı?</title>
+  <meta name="description" content="Ankara'daki Millet Kütüphanesi'nde şu an ve önümüzdeki günlerde yer var mı?">
+  <meta name="theme-color" content="#26313a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Yer var mı?">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:title" content="Millet Kütüphanesi'nde yer var mı?">
+  <meta property="og:url" content="https://milletteyervarmi.github.io/">
+  <meta property="og:description" content="Şu an ve önümüzdeki yedi gün, saat saat.">
+  <meta property="og:image" content="https://milletteyervarmi.github.io/onizleme.jpg">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="672">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icon.svg?2" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/icon-180.png?2">
+  <link rel="preload" href="/font/literata-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header>
+    <p id="place">Millet Kütüphanesi</p>
+    <div id="halls" class="switch" role="group" aria-label="Bölüm ve salon"></div>
+    <button id="info" class="round" type="button" aria-label="Hakkında">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.500"/><path d="M12 11v5.500M12 7.500v.1"/></svg>
+    </button>
+  </header>
+
+  <main>
+    <section class="reading">
+      <div class="moment">
+        <span id="moment"></span>
+        <span id="source" hidden></span>
+        <button id="back" type="button" hidden>Şimdi</button>
+      </div>
+      <h1><span id="usual"></span><span id="word">&nbsp;</span></h1>
+      <p id="numbers" class="numbers"></p>
+    </section>
+    <div id="chart" class="chart" role="slider" tabindex="0" aria-label="Saat" aria-valuemin="0"></div>
+    <div class="hours" aria-hidden="true"><span>06</span><span>12</span><span>18</span></div>
+    <div id="days" class="days" role="group" aria-label="Gün"></div>
+  </main>
+
+  <nav aria-label="Bölüm">
+    <button type="button" data-tab="genel">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.500 12 4l9 5.500M5 10v8m4.700-8v8m4.600-8v8M19 10v8M3 20.500h18"/></svg>Genel</button>
+    <button type="button" data-tab="salonlar">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 20.500V4.500h9v16M15 7h3.500v13.500M3 20.500h18M11.800 12v1.500"/></svg>Salonlar</button>
+  </nav>
+
+  <dialog id="about" aria-label="Hakkında" tabindex="-1">
+    <p class="lead">Rakamlar, kütüphanenin turnikelerinden 15&nbsp;dakikada bir alınan verilerle güncellenir.</p>
+    <p>İleri tarihler ve saatler tahmin ediliyor.</p>
+    <figure>
+      <svg viewBox="0 0 280 64" aria-hidden="true">
+        <path d="M4 52C40 50 52 18 84 16S122 34 140 32"/>
+        <path class="guess" d="M140 32C168 28 176 12 204 14S246 48 276 50"/>
+        <circle cx="140" cy="32" r="6.500"/>
+      </svg>
+      <figcaption><span>Canlı veri</span><span>Tahmini veri</span></figcaption>
+    </figure>
+    <p id="broken" hidden>Turnikeler şu sıra doğru saymıyor. Düzelene kadar şu anki durum da önceki haftalara bakılarak tahmin ediliyor.</p>
+    <a class="row" href="https://mk.gov.tr/icerik/detay/calisma-saatleri-1" target="_blank" rel="noopener">Resmî çalışma saatleri
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16 16 8M9.500 8H16v6.500"/></svg></a>
+    <a class="row" href="https://mk.gov.tr/" target="_blank" rel="noopener">Kütüphanenin resmî sitesi
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16 16 8M9.500 8H16v6.500"/></svg></a>
+    <p class="row"><span>Bu site resmî değildir.</span> <a href="mailto:milletteyervarmi@gmail.com">İletişim</a></p>
+    <form method="dialog"><button>Tamam</button></form>
+  </dialog>
+  <p id="spoken" class="visually-hidden" role="status"></p>
+  <noscript>JavaScript gerekiyor.</noscript>
+</body>
+</html>
